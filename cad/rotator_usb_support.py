@@ -10,9 +10,11 @@ from loguru import logger
 class Spec:
     """Specification for usb_rotator_support."""
 
-    cable_d: float = 4.5
+    cable_d: float = 4.3
 
-    support_amount: float = 5.5
+    support_amount: float = 6.5
+
+    length_along_cable: float = 14.0
 
     def __post_init__(self) -> None:
         """Post initialization checks."""
@@ -24,9 +26,9 @@ def usb_rotator_support(spec: Spec) -> bd.Part | bd.Compound:
     p = bd.Part(None)
 
     p += bd.Box(
-        6,
         spec.support_amount + spec.cable_d / 2,
-        12,
+        7.0,
+        spec.length_along_cable,
         align=(bd.Align.MIN, bd.Align.CENTER, bd.Align.CENTER),
     )
 
@@ -36,7 +38,7 @@ def usb_rotator_support(spec: Spec) -> bd.Part | bd.Compound:
     p -= bd.Box(
         spec.cable_d,
         40,  # Arbitrary, large.
-        4,
+        5,  # Zip tie width.
     )
 
     return p
